@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Sheet Test · Bookbinding practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#192f46;font:17px/1.55 system-ui}main{max-width:780px;margin:auto;padding:32px 20px}h1,h2{font:normal 54px/1 Georgia,serif;letter-spacing:-.03em;margin:10px 0 18px}h2{font-size:29px;margin:26px 0 12px}small{font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#993f21}a{color:#194f70}button,select{font:inherit;border:1px solid #456073;padding:10px 13px;border-radius:6px;background:white;color:inherit;max-width:100%}button{color:white;background:#183c50;cursor:pointer}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.spread{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:27px 0 18px}.spread div{background:#ffeac2;border-radius:7px;display:flex;box-shadow:0 3px #edc783}.spread div+div{background:#deece3;box-shadow:0 3px #acc6b5}.spread strong{flex:1;text-align:center;font:52px Georgia;padding:14px 0}.spread strong+strong{border-left:1px dashed #7c715a}li{margin:10px 0}#advice{background:white;border-left:5px solid #ae4d2e;padding:14px}footer{font-size:15px;margin-top:26px;border-top:1px solid #aaa;padding:14px 0}#sheets{display:none}
+@media(max-width:520px){h1{font-size:42px}.spread strong{font-size:36px}}
+@media print{
+main{display:none}body{background:white;color:black}#sheets{display:block}
+section{display:grid;grid-template-columns:1fr 1fr;break-after:page;width:100%;height:var(--height)}
+section:last-child{break-after:auto}
+article{padding:15mm 8mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+article+article{border-left:1pt dashed gray}b{font:128pt/1 Georgia}span{font:14pt system-ui;letter-spacing:1pt}article strong{font:700 18pt system-ui}
+}
+</style>
+<style id="paper"></style>
+<main>
+<small>Bookbinding · First print</small>
+<h1>Two-Sheet Test</h1>
+<p>Check duplex settings on scrap paper before you print a whole book. Fold two sheets into an eight-page booklet. No manuscript needed.</p>
+<div class="bar"><label>Paper <select id="size"><option>A4</option><option>Letter</option></select></label><button id="print" disabled>Print four faces</button></div>
+<noscript>Enable JavaScript to generate the numbered faces.</noscript>
+<p>Check the preview for <strong>four landscape pages</strong>. Print on both sides, one PDF page per face. Start with short-edge flip. Disable booklet and multiple-up modes. Match the paper size and turn off headers and footers.</p>
+<div class="spread" aria-label="Outer and inner front faces"><div><strong>8</strong><strong>1</strong></div><div><strong>6</strong><strong>3</strong></div></div>
+<h2>Fold each sheet separately</h2>
+<ol><li>On the outer sheet, fold so 1 is on the front cover and 8 is on the back.</li><li>Fold the other sheet with 3 on the front and 6 on the back. Place it inside the first fold.</li><li>Read from 1 to 8. Every arrow should point up. The center spread should show 4 on the left and 5 on the right.</li></ol>
+<h2>Check your result</h2>
+<label>What happened?<br><select id="result"><option>Choose a result</option><option>The backs are upside down</option><option>Four tiny panels on each side</option><option>Pages skip or repeat</option><option>The preview has extra pages</option><option>1–8, all upright</option></select></label>
+<p id="advice" aria-live="polite">Keep both sheets handy. The outer sheet should have 2 and 7 on the reverse. The inner should have 4 and 5.</p>
+<footer><a href="https://github.com/Mot699/two-sheet-test/issues/new">Report a test result</a> with the paper size and first unexpected number. Public discussion, fictional examples only. No files or private details.<p>Open-source exercise by SparkFarm, made with AI assistance. Tested digitally. Printer drivers vary. This checks page order and orientation only.</p></footer>
+</main>
+<div id="sheets"></div><script src="test.js"></script></html>
